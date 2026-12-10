@@ -114,12 +114,16 @@ const ADMIN_PATH_FILE = path.join(DATA_DIR, '.admin-path');
 const validAdminPath = (p) => /^\/[a-z0-9-]{8,64}$/i.test(p) && p.toLowerCase() !== '/admin';
 
 function adminPath() {
-  const fromEnv = process.env.ADMIN_PATH && '/' + process.env.ADMIN_PATH.replace(/^\/+|\/+$/g, '');
-  if (fromEnv) {
-    if (!validAdminPath(fromEnv)) {
-      throw new Error('ADMIN_PATH invalide : 8 à 64 caractères parmi a-z, 0-9 et « - », différent de « admin ».');
-    }
-    return fromEnv;
+  // Espaces, guillemets et « / » copiés par erreur autour de la valeur sont retirés
+  const raw = process.env.ADMIN_PATH;
+  const cleaned = raw && raw.trim().replace(/^["']+|["']+$/g, '').trim().replace(/^\/+|\/+$/g, '');
+  if (cleaned) {
+    const fromEnv = '/' + cleaned;
+    if (validAdminPath(fromEnv)) return fromEnv;
+    // Valeur invalide : on le signale sans bloquer le démarrage, et on utilise une adresse aléatoire
+    console.error(`ADMIN_PATH ignoré car invalide (valeur reçue : ${JSON.stringify(raw)}). `
+      + 'Attendu : 8 à 64 caractères parmi a-z, 0-9 et « - », différent de « admin ». '
+      + 'Adresse aléatoire utilisée à la place (voir « Administration » ci-dessous).');
   }
   if (fs.existsSync(ADMIN_PATH_FILE)) {
     const saved = fs.readFileSync(ADMIN_PATH_FILE, 'utf8').trim();
