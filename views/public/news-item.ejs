@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+
+<article class="section">
+  <div class="container narrow">
+    <a href="/actualites" class="link-arrow back"><%= __('back_news') %></a>
+    <time datetime="<%= item.date %>" class="kicker"><%= fmtDate(item.date) %></time>
+    <h1><%= t(item.title) %></h1>
+    <% if (t(item.excerpt)) { %><p class="lead"><%= t(item.excerpt) %></p><% } %>
+    <% if (item.image) { %><img src="<%= item.image %>" alt="" class="article-img"><% } %>
+    <div class="prose">
+      <% paragraphs(t(item.body)).forEach((p) => { %><p class="pre"><%= p %></p><% }) %>
+    </div>
+  </div>
+</article>
+
+<%- include('partials/footer') %>

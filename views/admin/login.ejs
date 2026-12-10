@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Connexion · Administration Margouillat</title>
+  <link rel="icon" href="/img/logo-bindelle.jpg">
+  <link rel="stylesheet" href="<%= asset('/css/admin.css') %>">
+</head>
+<body class="login-page">
+  <form method="post" action="<%= adminBase %>/login" class="login-card">
+    <img src="/img/logo-artisanales.jpg" alt="Brasserie Margouillat" width="120" height="120">
+    <h1>Administration</h1>
+    <p class="muted">Brasserie Margouillat</p>
+    <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+    <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+    <label>Identifiant<input name="username" autocomplete="username" required autofocus></label>
+    <label>Mot de passe<input type="password" name="password" autocomplete="current-password" required></label>
+    <button type="submit" class="btn btn-primary">Se connecter</button>
+    <a href="/" class="muted small">← Retour au site</a>
+  </form>
+</body>
+</html>

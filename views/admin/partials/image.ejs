@@ -1,0 +1,14 @@
+<%# Champ image. Paramètres : value, label %>
+<div class="field">
+  <label class="field-label"><%= locals.label || 'Image' %></label>
+  <div class="image-field">
+    <img id="img-preview" src="<%= locals.value || '' %>" alt="" <%= locals.value ? '' : 'hidden' %>>
+    <div>
+      <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" data-preview="img-preview">
+      <small class="help">JPG, PNG, WEBP ou GIF — 5 Mo maximum.</small>
+      <% if (locals.value) { %>
+        <label class="check"><input type="checkbox" name="removeImage"> Retirer l'image actuelle</label>
+      <% } %>
+    </div>
+  </div>
+</div>

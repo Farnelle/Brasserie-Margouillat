@@ -1,0 +1,56 @@
+<%- include('partials/header') %>
+<%
+  const facts = [
+    ['style', t(beer.style)],
+    ['abv', beer.abv ? beer.abv + ' % vol.' : ''],
+    ['volume', beer.volume],
+    ['ibu', beer.ibu],
+    ['ebc', beer.ebc],
+    ['temperature', beer.temperature],
+    ['price', beer.price],
+  ].filter(([, v]) => v);
+%>
+
+<section class="section">
+  <div class="container">
+    <a href="/bieres" class="link-arrow back"><%= __('back_beers') %></a>
+    <div class="beer-detail">
+      <div class="beer-detail-img">
+        <% if (beer.image) { %><img src="<%= beer.image %>" alt="<%= beer.name %>"><% } %>
+      </div>
+      <div class="beer-detail-info">
+        <span class="status status-<%= beer.status %>"><%= __('status_' + beer.status) %></span>
+        <p class="kicker"><%= t(beer.style) %></p>
+        <h1><%= beer.name %></h1>
+        <% if (t(beer.tagline)) { %><p class="beer-tagline big"><%= t(beer.tagline) %></p><% } %>
+        <% paragraphs(t(beer.description)).forEach((p) => { %><p class="pre"><%= p %></p><% }) %>
+
+        <dl class="facts">
+          <% facts.forEach(([k, v]) => { %>
+            <div><dt><%= __(k) %></dt><dd><%= v %></dd></div>
+          <% }) %>
+        </dl>
+
+        <% if (t(beer.ingredients)) { %>
+          <h2 class="h-small"><%= __('ingredients') %></h2>
+          <p><%= t(beer.ingredients) %> <strong><%= t(beer.allergens) %></strong></p>
+        <% } %>
+
+        <p class="health-note"><%= __('health_warning') %><br><small><%= __('pregnancy') %></small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<% if (others.length) { %>
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><h2><%= __('our_beers') %></h2></div>
+    <div class="beer-grid">
+      <% others.forEach((b) => { %><%- include('partials/beer-card', { beer: b }) %><% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/footer') %>

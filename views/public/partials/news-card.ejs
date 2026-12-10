@@ -1,0 +1,9 @@
+<a class="news-card" href="/actualites/<%= item.id %>">
+  <% if (item.image) { %><div class="news-card-img"><img src="<%= item.image %>" alt="" loading="lazy"></div><% } %>
+  <div class="news-card-body">
+    <time datetime="<%= item.date %>"><%= fmtDate(item.date) %></time>
+    <h3><%= t(item.title) %></h3>
+    <p><%= t(item.excerpt) %></p>
+    <span class="link-arrow"><%= __('read_more') %> →</span>
+  </div>
+</a>

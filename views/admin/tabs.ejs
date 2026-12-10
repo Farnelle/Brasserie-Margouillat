@@ -1,0 +1,37 @@
+<%- include('partials/top', { title: 'Onglets' }) %>
+
+<header class="page-head">
+  <h1>🗂️ Onglets du menu</h1>
+  <a href="<%= adminBase %>/tabs/new" class="btn btn-primary">＋ Nouvel onglet</a>
+</header>
+
+<div class="card">
+  <p class="muted">Ajoutez vos propres onglets à la barre de navigation : une page avec son texte, ou un simple lien. Les onglets fixes (La brasserie, Le mot du directeur, Nos engagements, Nos bières, Actualités) se gèrent dans leurs rubriques et dans les Réglages.</p>
+</div>
+
+<% if (!tabs.length) { %>
+  <div class="card"><p class="muted">Aucun onglet supplémentaire pour l'instant.</p></div>
+<% } %>
+
+<div class="list">
+  <% tabs.forEach((tab) => { %>
+    <div class="row <%= tab.visible ? '' : 'off' %>">
+      <% if (tab.image) { %><img src="<%= tab.image %>" alt="" class="thumb"><% } else { %><div class="thumb"></div><% } %>
+      <div class="row-main">
+        <strong><%= tab.title.fr %></strong><br>
+        <small class="muted"><%= tab.link ? 'Lien : ' + tab.link : '/' + tab.slug %> · <%= tab.menu === 'about' ? 'Sous « Qui sommes-nous ? »' : 'Menu principal' %> · ordre <%= tab.order || 0 %></small>
+        <% if (tab.visible) { %><span class="tag tag-available">Affiché</span><% } else { %><span class="tag tag-off">Masqué</span><% } %>
+      </div>
+      <div class="row-actions">
+        <% if (tab.visible) { %><a href="<%= tab.link || '/' + tab.slug %>" target="_blank" rel="noopener" class="btn">↗ Voir</a><% } %>
+        <a href="<%= adminBase %>/tabs/<%= tab.id %>" class="btn">Modifier</a>
+        <form method="post" action="<%= adminBase %>/tabs/<%= tab.id %>/delete" data-confirm="Supprimer cet onglet ?">
+          <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+          <button class="btn btn-danger">Supprimer</button>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+<%- include('partials/bottom') %>

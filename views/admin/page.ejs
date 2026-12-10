@@ -1,0 +1,37 @@
+<%- include('partials/top', { title: label }) %>
+<% const publicUrl = { brewery: '/la-brasserie', engagements: '/nos-engagements', director: '/le-mot-du-directeur', legal: '/mentions-legales' }[key]; %>
+
+<header class="page-head">
+  <h1><%= label %></h1>
+  <a href="<%= publicUrl %>" target="_blank" rel="noopener" class="btn">↗ Aperçu</a>
+</header>
+
+<form method="post" action="<%= adminBase %>/pages/<%= key %>" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+  <% if (key === 'legal') { %>
+    <div class="alert alert-warn">Les mentions obligatoires (éditeur, SIRET, hébergeur, données personnelles, cookies…) sont générées automatiquement à partir de <a href="<%= adminBase %>/settings#mentions-legales">Réglages → Mentions légales</a>. Le texte ci-dessous s'ajoute à la fin de la page, dans « Informations complémentaires ».</div>
+  <% } %>
+  <section class="card">
+    <%- include('partials/bi', { name: 'title', label: 'Titre', value: page.title, required: true }) %>
+    <%- include('partials/bi', { name: 'subtitle', label: 'Sous-titre', value: page.subtitle }) %>
+    <%- include('partials/bi', { name: 'body', label: 'Texte', value: page.body, textarea: true, rows: 12, help: 'Laissez une ligne vide entre deux paragraphes.' }) %>
+    <% if (key === 'engagements') { %>
+      <div class="field">
+        <label class="field-label">Chiffre mis en avant</label>
+        <input name="highlight" value="<%= page.highlight || '' %>" placeholder="3 %">
+      </div>
+      <%- include('partials/bi', { name: 'highlightText', label: 'Texte sous le chiffre', value: page.highlightText }) %>
+    <% } %>
+    <% if (key === 'director') { %>
+      <div class="field">
+        <label class="field-label">Signature (prénom et nom)</label>
+        <input name="signName" value="<%= page.signName || '' %>" placeholder="Prénom Nom">
+      </div>
+      <%- include('partials/bi', { name: 'signRole', label: 'Fonction', value: page.signRole }) %>
+    <% } %>
+    <%- include('partials/image', { value: page.image, label: key === 'director' ? 'Portrait (facultatif)' : undefined }) %>
+  </section>
+  <div class="sticky-actions"><button type="submit" class="btn btn-primary">Enregistrer</button></div>
+</form>
+
+<%- include('partials/bottom') %>

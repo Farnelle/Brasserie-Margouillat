@@ -1,0 +1,35 @@
+<%- include('partials/top', { title: 'Actualités' }) %>
+
+<header class="page-head">
+  <h1>📰 Actualités</h1>
+  <a href="<%= adminBase %>/news/new" class="btn btn-primary">＋ Nouvelle actualité</a>
+</header>
+
+<% if (!news.length) { %>
+  <div class="card"><p class="muted">Aucune actualité pour l'instant.</p></div>
+<% } %>
+
+<div class="list">
+  <% news.forEach((n) => { %>
+    <% const scheduled = n.published && n.date > today; %>
+    <div class="row <%= n.published ? '' : 'off' %>">
+      <% if (n.image) { %><img src="<%= n.image %>" alt="" class="thumb"><% } else { %><div class="thumb"></div><% } %>
+      <div class="row-main">
+        <strong><%= n.title.fr %></strong><br>
+        <small class="muted"><%= new Date(n.date).toLocaleDateString('fr-FR') %></small>
+        <% if (!n.published) { %><span class="tag tag-off">Brouillon</span>
+        <% } else if (scheduled) { %><span class="tag tag-soon">Programmée</span>
+        <% } else { %><span class="tag tag-available">En ligne</span><% } %>
+      </div>
+      <div class="row-actions">
+        <a href="<%= adminBase %>/news/<%= n.id %>" class="btn">Modifier</a>
+        <form method="post" action="<%= adminBase %>/news/<%= n.id %>/delete" data-confirm="Supprimer cette actualité ?">
+          <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+          <button class="btn btn-danger">Supprimer</button>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+<%- include('partials/bottom') %>

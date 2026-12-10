@@ -1,0 +1,69 @@
+<%- include('partials/top', { title: 'Tableau de bord' }) %>
+
+<header class="page-head">
+  <div>
+    <h1>Bonjour 👋</h1>
+    <p class="muted">Dernière mise à jour du site : <%= new Date(site.updatedAt).toLocaleString('fr-FR') %></p>
+  </div>
+  <a href="/" target="_blank" rel="noopener" class="btn">↗ Voir le site</a>
+</header>
+
+<% if (missingLegal.length) { %>
+  <div class="alert alert-warn">
+    ⚖️ Mentions légales incomplètes : <%= missingLegal.join(', ') %>.
+    <a href="<%= adminBase %>/settings#mentions-legales">Compléter maintenant</a>
+  </div>
+<% } %>
+
+<section class="card">
+  <h2>📣 Message du jour</h2>
+  <p class="muted">Le bandeau affiché tout en haut du site. Idéal pour une info rapide : arrivage, événement, horaires exceptionnels…</p>
+  <form method="post" action="<%= adminBase %>/announcement">
+    <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+    <label class="check big"><input type="checkbox" name="enabled" <%= announcement.enabled ? 'checked' : '' %>> Afficher le bandeau</label>
+    <%- include('partials/bi', { name: 'text', label: 'Texte', value: announcement.text }) %>
+    <div class="field">
+      <label class="field-label">Lien (facultatif)</label>
+      <input name="link" value="<%= announcement.link || '' %>" placeholder="/bieres/bindelle ou https://…">
+    </div>
+    <button type="submit" class="btn btn-primary">Publier le message</button>
+  </form>
+</section>
+
+<div class="stats">
+  <a href="<%= adminBase %>/beers" class="stat"><strong><%= stats.beersVisible %>/<%= stats.beers %></strong><span>bières en ligne</span></a>
+  <a href="<%= adminBase %>/news" class="stat"><strong><%= stats.news %></strong><span>actualités<% if (stats.newsScheduled) { %> · <%= stats.newsScheduled %> programmée(s)<% } %></span></a>
+  <a href="<%= adminBase %>/messages" class="stat"><strong><%= unread %></strong><span>message(s) non lu(s)</span></a>
+</div>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Actions rapides</h2>
+    <div class="quick">
+      <a href="<%= adminBase %>/news/new" class="btn">＋ Nouvelle actualité</a>
+      <a href="<%= adminBase %>/beers/new" class="btn">＋ Nouvelle bière</a>
+      <a href="<%= adminBase %>/home" class="btn">✨ Modifier l'accueil</a>
+      <a href="<%= adminBase %>/settings" class="btn">⚙️ Coordonnées & sections</a>
+      <a href="<%= adminBase %>/backup" class="btn">💾 Télécharger une sauvegarde</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Derniers messages</h2>
+    <% if (!lastMessages.length) { %>
+      <p class="muted">Aucun message reçu pour l'instant.</p>
+    <% } else { %>
+      <ul class="msg-mini">
+        <% lastMessages.forEach((m) => { %>
+          <li class="<%= m.read ? '' : 'unread' %>">
+            <strong><%= m.name %></strong> — <%= m.subject || m.message.slice(0, 60) %>
+            <small class="muted"><%= new Date(m.date).toLocaleDateString('fr-FR') %></small>
+          </li>
+        <% }) %>
+      </ul>
+      <a href="<%= adminBase %>/messages">Voir tous les messages →</a>
+    <% } %>
+  </section>
+</div>
+
+<%- include('partials/bottom') %>

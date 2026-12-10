@@ -1,0 +1,170 @@
+<%
+  const sectionOn = (n) => site.sections[n.key] !== false;
+  const aboutItems = [
+    { key: 'brewery', href: '/la-brasserie', label: __('nav_brewery') },
+    { key: 'director', href: '/le-mot-du-directeur', label: __('nav_director') },
+  ].filter(sectionOn);
+  const navItems = [
+    { key: 'engagements', href: '/nos-engagements', label: __('nav_engagements') },
+    { key: 'beers', href: '/bieres', label: __('nav_beers') },
+    { key: 'news', href: '/actualites', label: __('nav_news') },
+  ].filter(sectionOn);
+  // Onglets ajoutés depuis l'administration
+  tabs.forEach((tab) => {
+    const item = { href: tab.link || '/' + tab.slug, label: t(tab.title), external: /^https?:/i.test(tab.link || '') };
+    (tab.menu === 'about' ? aboutItems : navItems).push(item);
+  });
+  const ext = (n) => (n.external ? 'target="_blank" rel="noopener"' : '');
+  const isActive = (href) => currentPath === href || currentPath.startsWith(href + '/');
+  const aboutActive = aboutItems.some((n) => isActive(n.href));
+  const ann = site.announcement || {};
+%>
+<!doctype html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= locals.title ? title + ' · ' : '' %><%= site.name %></title>
+  <meta name="description" content="<%= t(site.metaDescription) %>">
+  <meta property="og:title" content="<%= site.name %>">
+  <meta property="og:description" content="<%= t(site.metaDescription) %>">
+  <meta property="og:image" content="/img/logo-bindelle.jpg">
+  <meta name="theme-color" content="#123524">
+  <link rel="icon" href="/img/logo-bindelle.jpg">
+  <link rel="stylesheet" href="<%= asset('/css/style.css') %>">
+</head>
+<body>
+
+<%# Les mentions légales et la politique de confidentialité restent consultables sans vérification de l'âge %>
+<% if (site.ageGate && !ageOk && !['/mentions-legales', '/politique-de-confidentialite'].includes(currentPath)) { %>
+<% const months = lang === 'en'
+  ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+  : ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']; %>
+<div class="age-gate" id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-q">
+  <div class="age-card">
+    <div class="age-lang lang-switch">
+      <a href="/lang/fr?r=<%= encodeURIComponent(currentPath) %>" class="<%= lang === 'fr' ? 'on' : '' %>">FR</a>
+      <span>·</span>
+      <a href="/lang/en?r=<%= encodeURIComponent(currentPath) %>" class="<%= lang === 'en' ? 'on' : '' %>">EN</a>
+    </div>
+    <img src="/img/logo-bindelle.jpg" alt="" class="age-logo">
+    <p class="age-brand">Brasserie Margouillat</p>
+    <h2 id="age-q"><%= __('age_question') %></h2>
+    <p class="age-intro"><%= __('age_intro') %></p>
+
+    <% if (ageError === 'refuse') { %>
+      <p class="age-error" role="alert"><%= __('age_refused') %></p>
+    <% } else if (ageError === 'invalide') { %>
+      <p class="age-error" role="alert"><%= __('age_invalid') %></p>
+    <% } %>
+
+    <form method="post" action="/verification-age" class="age-form" id="age-form" novalidate>
+      <input type="hidden" name="r" value="<%= currentPath %>">
+      <div class="age-fields">
+        <label>
+          <span><%= __('age_day') %></span>
+          <input name="day" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="<%= lang === 'en' ? 'DD' : 'JJ' %>" autocomplete="bday-day" required>
+        </label>
+        <label class="age-month">
+          <span><%= __('age_month') %></span>
+          <select name="month" autocomplete="bday-month" required>
+            <option value="">—</option>
+            <% months.forEach((m, i) => { %><option value="<%= i + 1 %>"><%= m %></option><% }) %>
+          </select>
+        </label>
+        <label>
+          <span><%= __('age_year') %></span>
+          <input name="year" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="<%= lang === 'en' ? 'YYYY' : 'AAAA' %>" autocomplete="bday-year" required>
+        </label>
+      </div>
+      <button type="submit" class="btn btn-gold"><%= __('age_submit') %></button>
+    </form>
+
+    <p class="age-legal"><%= __('age_privacy') %> <a href="/politique-de-confidentialite"><%= __('privacy') %></a> · <a href="/mentions-legales"><%= __('legal') %></a></p>
+    <p class="age-legal"><%= __('health_warning') %></p>
+  </div>
+</div>
+<% } %>
+
+<% if (ann.enabled && t(ann.text)) { %>
+<div class="announce">
+  <% if (ann.link) { %><a href="<%= ann.link %>"><%= t(ann.text) %> →</a><% } else { %><span><%= t(ann.text) %></span><% } %>
+</div>
+<% } %>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="<%= site.name %>">
+      <img src="/img/logo-bindelle.jpg" alt="" width="44" height="44">
+      <span class="brand-text"><small>Brasserie</small>Margouillat</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Navigation principale">
+      <% if (aboutItems.length) { %>
+        <div class="nav-drop">
+          <button type="button" class="nav-drop-toggle <%= aboutActive ? 'active' : '' %>" aria-expanded="false" aria-controls="menu-about"><%= __('nav_about') %></button>
+          <div class="nav-drop-menu" id="menu-about">
+            <% aboutItems.forEach((n) => { %><a href="<%= n.href %>" class="<%= isActive(n.href) ? 'active' : '' %>" <%- ext(n) %>><%= n.label %></a><% }) %>
+          </div>
+        </div>
+      <% } %>
+      <% navItems.forEach((n) => { %>
+        <a href="<%= n.href %>" class="<%= isActive(n.href) ? 'active' : '' %>" <%- ext(n) %>><%= n.label %></a>
+      <% }) %>
+      <%# Rempli par main.js avec les onglets qui ne tiennent pas sur la ligne %>
+      <div class="nav-drop nav-more" hidden>
+        <button type="button" class="nav-drop-toggle" aria-expanded="false" aria-controls="menu-more"><%= __('nav_more') %></button>
+        <div class="nav-drop-menu" id="menu-more"></div>
+      </div>
+    </nav>
+
+    <div class="header-tools">
+      <div class="lang-switch">
+        <a href="/lang/fr?r=<%= encodeURIComponent(currentPath) %>" class="<%= lang === 'fr' ? 'on' : '' %>">FR</a>
+        <span>·</span>
+        <a href="/lang/en?r=<%= encodeURIComponent(currentPath) %>" class="<%= lang === 'en' ? 'on' : '' %>">EN</a>
+      </div>
+      <a href="/contact" class="btn btn-gold header-cta"><%= __('nav_contact') %></a>
+      <button type="button" class="burger" id="menu-open" aria-controls="menu" aria-expanded="false" aria-label="<%= __('menu') %>">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menu" aria-hidden="true">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <img src="/img/logo-bindelle.jpg" alt="" width="44" height="44">
+      <span class="brand-text"><small>Brasserie</small>Margouillat</span>
+    </a>
+    <div class="header-tools">
+      <div class="lang-switch">
+        <a href="/lang/fr?r=<%= encodeURIComponent(currentPath) %>" class="<%= lang === 'fr' ? 'on' : '' %>">FR</a>
+        <span>·</span>
+        <a href="/lang/en?r=<%= encodeURIComponent(currentPath) %>" class="<%= lang === 'en' ? 'on' : '' %>">EN</a>
+      </div>
+      <button type="button" class="menu-close" id="menu-close" aria-label="<%= __('close') %>">&times;</button>
+    </div>
+  </div>
+  <nav class="menu-links">
+    <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>"><%= lang === 'en' ? 'Home' : 'Accueil' %></a>
+    <% if (aboutItems.length) { %>
+      <div class="menu-group">
+        <p class="menu-group-title"><%= __('nav_about') %></p>
+        <% aboutItems.forEach((n) => { %>
+          <a href="<%= n.href %>" class="<%= isActive(n.href) ? 'active' : '' %>" <%- ext(n) %>><%= n.label %></a>
+        <% }) %>
+      </div>
+    <% } %>
+    <% navItems.forEach((n) => { %>
+      <a href="<%= n.href %>" class="<%= isActive(n.href) ? 'active' : '' %>" <%- ext(n) %>><%= n.label %></a>
+    <% }) %>
+    <a href="/contact" class="btn btn-gold menu-cta"><%= __('nav_contact') %></a>
+  </nav>
+</div>
+
+<main>
+<% if (locals.flash) { %>
+  <div class="container"><div class="flash flash-<%= flash.type %>"><%= flash.msg %></div></div>
+<% } %>

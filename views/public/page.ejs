@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <% if (pageKey === 'engagements') { %><p class="kicker">Green-Forever program</p><% } %>
+    <h1><%= t(page.title) %></h1>
+    <% if (t(page.subtitle)) { %><p class="lead"><em><%= t(page.subtitle) %></em></p><% } %>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container <%= page.image ? 'split' : 'narrow' %>">
+    <% if (page.image) { %><div class="split-media"><img src="<%= page.image %>" alt="" class="round-img"></div><% } %>
+    <div class="prose">
+      <% if (pageKey === 'engagements' && page.highlight) { %>
+        <div class="engage-figure light">
+          <strong><%= page.highlight %></strong>
+          <span><%= t(page.highlightText) %></span>
+        </div>
+      <% } %>
+      <% paragraphs(t(page.body)).forEach((p) => { %><p class="pre"><%= p %></p><% }) %>
+      <% if (pageKey === 'brewery') { %>
+        <div class="address-card">
+          <strong><%= lang === 'en' ? 'Brewed and bottled at' : 'Brassée et embouteillée à' %> <%= site.name %></strong><br>
+          <%= site.address %>, <%= site.city %>
+          <br><a href="/contact" class="btn btn-gold">› <%= __('cta_visit') %></a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

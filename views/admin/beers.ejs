@@ -1,0 +1,39 @@
+<%- include('partials/top', { title: 'Bières' }) %>
+<% const statusLabel = { available: 'Disponible', soon: 'Bientôt', out: 'Rupture' }; %>
+
+<header class="page-head">
+  <h1>🍺 Bières</h1>
+  <a href="<%= adminBase %>/beers/new" class="btn btn-primary">＋ Nouvelle bière</a>
+</header>
+
+<% if (!beers.length) { %>
+  <div class="card"><p class="muted">Aucune bière pour l'instant.</p></div>
+<% } %>
+
+<div class="list">
+  <% beers.forEach((b) => { %>
+    <div class="row <%= b.visible ? '' : 'off' %>">
+      <% if (b.image) { %><img src="<%= b.image %>" alt="" class="thumb"><% } else { %><div class="thumb"></div><% } %>
+      <div class="row-main">
+        <strong><%= b.name %></strong> <span class="muted"><%= b.style.fr %></span><br>
+        <span class="tag tag-<%= b.status %>"><%= statusLabel[b.status] %></span>
+        <% if (b.featured) { %><span class="tag">★ En avant</span><% } %>
+        <% if (!b.visible) { %><span class="tag tag-off">Masquée</span><% } %>
+        <small class="muted"><%= b.abv ? b.abv + ' %' : '' %> <%= b.volume %> · ordre <%= b.order %></small>
+      </div>
+      <div class="row-actions">
+        <a href="<%= adminBase %>/beers/<%= b.id %>" class="btn">Modifier</a>
+        <form method="post" action="<%= adminBase %>/beers/<%= b.id %>/toggle">
+          <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+          <button class="btn"><%= b.visible ? 'Masquer' : 'Afficher' %></button>
+        </form>
+        <form method="post" action="<%= adminBase %>/beers/<%= b.id %>/delete" data-confirm="Supprimer définitivement « <%= b.name %> » ?">
+          <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+          <button class="btn btn-danger">Supprimer</button>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+<%- include('partials/bottom') %>

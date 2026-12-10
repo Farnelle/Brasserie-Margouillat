@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <% if (tab.menu === 'about') { %><p class="kicker"><%= __('nav_about') %></p><% } %>
+    <h1><%= t(tab.title) %></h1>
+    <% if (t(tab.subtitle)) { %><p class="lead"><em><%= t(tab.subtitle) %></em></p><% } %>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container <%= tab.image ? 'split' : 'narrow' %>">
+    <% if (tab.image) { %><div class="split-media"><img src="<%= tab.image %>" alt="" class="round-img"></div><% } %>
+    <div class="prose">
+      <% paragraphs(t(tab.body)).forEach((p) => { %><p class="pre"><%= p %></p><% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

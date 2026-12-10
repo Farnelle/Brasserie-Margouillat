@@ -1,0 +1,30 @@
+<%- include('partials/top', { title: isNew ? 'Nouvelle actualité' : 'Modifier une actualité' }) %>
+
+<header class="page-head">
+  <h1><%= isNew ? 'Nouvelle actualité' : 'Modifier une actualité' %></h1>
+</header>
+
+<form method="post" action="<%= adminBase %>/news/<%= isNew ? 'new' : item.id %>" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+  <section class="card">
+    <%- include('partials/bi', { name: 'title', label: 'Titre', value: item.title, required: true }) %>
+    <%- include('partials/bi', { name: 'excerpt', label: 'Résumé', value: item.excerpt, textarea: true, rows: 2, help: 'Affiché sur les cartes de la page d’accueil.' }) %>
+    <%- include('partials/bi', { name: 'body', label: 'Texte complet', value: item.body, textarea: true, rows: 10, help: 'Laissez une ligne vide entre deux paragraphes.' }) %>
+    <%- include('partials/image', { value: item.image }) %>
+  </section>
+  <section class="card">
+    <h2>Publication</h2>
+    <div class="field">
+      <label class="field-label">Date de publication</label>
+      <input type="date" name="date" value="<%= item.date %>">
+      <small class="help">Choisissez une date future pour programmer la publication : l'actualité apparaîtra automatiquement ce jour-là.</small>
+    </div>
+    <label class="check"><input type="checkbox" name="published" <%= item.published ? 'checked' : '' %>> Publier (sinon, reste en brouillon)</label>
+  </section>
+  <div class="sticky-actions">
+    <a href="<%= adminBase %>/news" class="btn">Annuler</a>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+  </div>
+</form>
+
+<%- include('partials/bottom') %>

@@ -1,0 +1,107 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="kicker"><%= t(home.kicker) %></p>
+      <h1><%= t(home.title) %></h1>
+      <p class="lead"><%= t(home.text) %></p>
+      <div class="hero-actions">
+        <% if (site.sections.beers !== false) { %>
+          <a href="/bieres" class="btn btn-green"><%= t(home.ctaLabel) || __('nav_beers') %></a>
+        <% } %>
+        <a href="/contact" class="btn btn-gold">› <%= __('cta_visit') %></a>
+      </div>
+    </div>
+    <% if (home.image) { %>
+      <div class="hero-visual">
+        <img src="<%= home.image %>" alt="<%= site.name %>">
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<% if (site.sections.brewery !== false) { %>
+<section class="section" id="qui-sommes-nous">
+  <div class="container about">
+    <div>
+      <p class="kicker"><%= __('about_kicker') %></p>
+      <h2 class="caps-title"><%= t(brewery.title) %></h2>
+      <p class="lead"><%= paragraphs(t(brewery.body))[0] %></p>
+      <a href="/la-brasserie" class="btn btn-green"><%= __('learn_more') %></a>
+    </div>
+    <div>
+      <h3 class="h-small"><%= __('figures_title') %></h3>
+      <dl class="figures">
+        <div><dt>2026</dt><dd><%= __('fig_year') %></dd></div>
+        <% if (beers[0] && beers[0].abv) { %><div><dt><%= beers[0].abv %> %</dt><dd><%= __('fig_abv') %></dd></div><% } %>
+        <% if (engagements.highlight) { %><div><dt><%= engagements.highlight %></dt><dd><%= __('fig_green') %></dd></div><% } %>
+        <div><dt>100 %</dt><dd><%= __('fig_local') %></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (site.sections.engagements !== false) { %>
+<section class="section section-green">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker"><%= __('engage_kicker') %></p>
+      <h2 class="caps-title"><%= __('engage_title') %></h2>
+      <p class="section-intro"><%= __('engage_intro') %></p>
+    </div>
+    <div class="pillars">
+      <article class="pillar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 5 12h4l-4 6h14l-4-6h4L12 2Zm0 16v4"/></svg>
+        <h3><%= __('engage_env_title') %></h3>
+        <p><%= __('engage_env_text') %></p>
+        <a href="/nos-engagements" class="link-arrow"><%= __('learn_more') %> →</a>
+      </article>
+      <article class="pillar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l9-6 9 6v11H3Zm6 0v-6h6v6"/></svg>
+        <h3><%= __('engage_local_title') %></h3>
+        <p><%= __('engage_local_text') %></p>
+        <% if (site.sections.brewery !== false) { %><a href="/la-brasserie" class="link-arrow"><%= __('learn_more') %> →</a><% } %>
+      </article>
+      <article class="pillar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-1 18H8L7 3Zm.4 6h9.2"/></svg>
+        <h3><%= __('engage_resp_title') %></h3>
+        <p><%= __('engage_resp_text') %></p>
+      </article>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (site.sections.beers !== false && beers.length) { %>
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker"><%= __('beers_kicker') %></p>
+      <h2 class="caps-title"><%= __('beers_title') %></h2>
+    </div>
+    <div class="beer-grid">
+      <% beers.forEach((beer) => { %><%- include('partials/beer-card', { beer }) %><% }) %>
+    </div>
+    <p class="center"><a href="/bieres" class="btn btn-green"><%= __('our_beers') %></a></p>
+  </div>
+</section>
+<% } %>
+
+<% if (site.sections.news !== false && news.length) { %>
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker"><%= __('news_kicker') %></p>
+      <h2 class="caps-title"><%= __('latest_news') %></h2>
+    </div>
+    <div class="news-grid">
+      <% news.forEach((item) => { %><%- include('partials/news-card', { item }) %><% }) %>
+    </div>
+    <p class="center"><a href="/actualites" class="link-arrow"><%= __('all_news') %> →</a></p>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/footer') %>

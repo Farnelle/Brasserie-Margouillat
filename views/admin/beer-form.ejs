@@ -1,0 +1,57 @@
+<%- include('partials/top', { title: isNew ? 'Nouvelle bière' : beer.name }) %>
+
+<header class="page-head">
+  <h1><%= isNew ? 'Nouvelle bière' : beer.name %></h1>
+  <% if (!isNew && beer.visible) { %><a href="/bieres/<%= beer.slug %>" target="_blank" rel="noopener" class="btn">↗ Aperçu</a><% } %>
+</header>
+
+<form method="post" action="<%= adminBase %>/beers/<%= isNew ? 'new' : beer.id %>" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+
+  <section class="card">
+    <h2>Présentation</h2>
+    <div class="field"><label class="field-label">Nom *</label><input name="name" value="<%= beer.name || '' %>" required placeholder="Bindelle"></div>
+    <%- include('partials/bi', { name: 'style', label: 'Style', value: beer.style, help: 'Ex. Bière blonde, IPA, Ambrée…' }) %>
+    <%- include('partials/bi', { name: 'tagline', label: 'Accroche', value: beer.tagline }) %>
+    <%- include('partials/bi', { name: 'description', label: 'Description', value: beer.description, textarea: true, rows: 5 }) %>
+    <%- include('partials/image', { value: beer.image, label: 'Photo ou étiquette' }) %>
+  </section>
+
+  <section class="card">
+    <h2>Fiche technique</h2>
+    <div class="grid-3">
+      <div class="field"><label class="field-label">Alcool (% vol.)</label><input name="abv" value="<%= beer.abv || '' %>" placeholder="5,1"></div>
+      <div class="field"><label class="field-label">Volume</label><input name="volume" value="<%= beer.volume || '' %>" placeholder="33 cl"></div>
+      <div class="field"><label class="field-label">Température de service</label><input name="temperature" value="<%= beer.temperature || '' %>" placeholder="6–8 °C"></div>
+      <div class="field"><label class="field-label">IBU (amertume)</label><input name="ibu" value="<%= beer.ibu || '' %>"></div>
+      <div class="field"><label class="field-label">EBC (couleur)</label><input name="ebc" value="<%= beer.ebc || '' %>"></div>
+      <div class="field"><label class="field-label">Prix</label><input name="price" value="<%= beer.price || '' %>" placeholder="3,50 €"></div>
+    </div>
+    <%- include('partials/bi', { name: 'ingredients', label: 'Ingrédients', value: beer.ingredients, textarea: true, rows: 2 }) %>
+    <%- include('partials/bi', { name: 'allergens', label: 'Allergènes', value: beer.allergens }) %>
+  </section>
+
+  <section class="card">
+    <h2>Affichage</h2>
+    <div class="grid-3">
+      <div class="field">
+        <label class="field-label">Disponibilité</label>
+        <select name="status">
+          <option value="available" <%= beer.status === 'available' ? 'selected' : '' %>>Disponible</option>
+          <option value="soon" <%= beer.status === 'soon' ? 'selected' : '' %>>Bientôt disponible</option>
+          <option value="out" <%= beer.status === 'out' ? 'selected' : '' %>>En rupture</option>
+        </select>
+      </div>
+      <div class="field"><label class="field-label">Ordre d'affichage</label><input type="number" name="order" value="<%= beer.order || 0 %>"></div>
+    </div>
+    <label class="check"><input type="checkbox" name="visible" <%= beer.visible ? 'checked' : '' %>> Visible sur le site</label>
+    <label class="check"><input type="checkbox" name="featured" <%= beer.featured ? 'checked' : '' %>> Mettre en avant sur la page d'accueil</label>
+  </section>
+
+  <div class="sticky-actions">
+    <a href="<%= adminBase %>/beers" class="btn">Annuler</a>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+  </div>
+</form>
+
+<%- include('partials/bottom') %>

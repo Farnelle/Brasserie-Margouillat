@@ -1,0 +1,18 @@
+<%# Champ bilingue FR / EN. Paramètres : name, label, value, textarea, rows, help, required %>
+<% const v = locals.value || {}; %>
+<div class="field">
+  <label class="field-label"><%= label %><% if (locals.required) { %> *<% } %></label>
+  <div class="bi">
+    <% ['fr', 'en'].forEach((lg) => { %>
+      <div class="bi-col">
+        <span class="flag"><%= lg.toUpperCase() %></span>
+        <% if (locals.textarea) { %>
+          <textarea name="<%= name %>[<%= lg %>]" rows="<%= locals.rows || 5 %>" <%= locals.required && lg === 'fr' ? 'required' : '' %>><%= v[lg] || '' %></textarea>
+        <% } else { %>
+          <input name="<%= name %>[<%= lg %>]" value="<%= v[lg] || '' %>" <%= locals.required && lg === 'fr' ? 'required' : '' %>>
+        <% } %>
+      </div>
+    <% }) %>
+  </div>
+  <% if (locals.help) { %><small class="help"><%= help %></small><% } %>
+</div>

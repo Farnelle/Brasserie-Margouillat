@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker"><%= __('nav_about') %></p>
+    <h1><%= t(page.title) %></h1>
+    <% if (t(page.subtitle)) { %><p class="lead"><em><%= t(page.subtitle) %></em></p><% } %>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <article class="director-letter">
+      <% if (page.image) { %>
+        <img src="<%= page.image %>" alt="<%= page.signName %>" class="director-portrait">
+      <% } %>
+      <div class="prose">
+        <% paragraphs(t(page.body)).forEach((p) => { %><p class="pre"><%= p %></p><% }) %>
+      </div>
+      <% if (page.signName || t(page.signRole)) { %>
+        <footer class="director-sign">
+          <% if (page.signName) { %><strong><%= page.signName %></strong><% } %>
+          <% if (t(page.signRole)) { %><span><%= t(page.signRole) %></span><% } %>
+        </footer>
+      <% } %>
+    </article>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

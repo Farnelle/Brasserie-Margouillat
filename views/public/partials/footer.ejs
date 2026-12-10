@@ -1,0 +1,57 @@
+</main>
+
+<section class="health-band">
+  <div class="container">
+    <p class="health-main"><%= __('health_warning') %></p>
+    <p class="health-pictos" aria-hidden="true">
+      <span class="picto">🤰<i></i></span>
+      <span class="picto picto-18">-18<i></i></span>
+      <span class="picto">🚗<i></i></span>
+    </p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-brand"><small>Brasserie</small>Margouillat</p>
+      <p class="footer-tagline"><%= t(site.tagline) %></p>
+    </div>
+    <div>
+      <h3><%= __('address') %></h3>
+      <p><%= site.name %><br><%= site.address %><br><%= site.city %></p>
+      <% if (site.address) { %>
+        <a href="https://www.google.com/maps/search/?api=1&query=<%= encodeURIComponent(site.address + ' ' + site.city) %>" target="_blank" rel="noopener"><%= __('itinerary') %> ↗</a>
+      <% } %>
+    </div>
+    <div>
+      <h3><%= __('nav_contact') %></h3>
+      <p>
+        <% if (site.phone) { %><a href="tel:<%= site.phone.replace(/\s/g, '') %>"><%= site.phone %></a><br><% } %>
+        <% if (site.email) { %><a href="mailto:<%= site.email %>"><%= site.email %></a><br><% } %>
+      </p>
+      <% if (t(site.hours)) { %><p class="pre"><%= t(site.hours) %></p><% } %>
+    </div>
+    <div>
+      <% const socials = Object.entries(site.socials || {}).filter(([, url]) => /^https?:\/\//.test(url)); %>
+      <% if (socials.length) { %>
+        <h3><%= __('follow_us') %></h3>
+        <p class="socials">
+          <% socials.forEach(([name, url]) => { %><a href="<%= url %>" target="_blank" rel="noopener"><%= name.charAt(0).toUpperCase() + name.slice(1) %></a><% }) %>
+        </p>
+      <% } %>
+      <p class="footer-legal">
+        <a href="/mentions-legales"><%= __('legal') %></a><br>
+        <a href="/politique-de-confidentialite"><%= __('privacy') %></a><br>
+        <a href="/politique-de-confidentialite#cookies"><%= __('cookies') %></a>
+      </p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <%= new Date().getFullYear() %> <%= site.name %> · <%= __('since') %> · <%= __('minors') %></p>
+  </div>
+</footer>
+
+<script src="<%= asset('/js/main.js') %>" defer></script>
+</body>
+</html>

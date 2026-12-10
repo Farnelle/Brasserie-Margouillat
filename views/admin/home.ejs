@@ -1,0 +1,22 @@
+<%- include('partials/top', { title: "Page d'accueil" }) %>
+
+<header class="page-head">
+  <h1>✨ Page d'accueil</h1>
+  <a href="/" target="_blank" rel="noopener" class="btn">↗ Aperçu</a>
+</header>
+
+<form method="post" action="<%= adminBase %>/home" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+  <section class="card">
+    <h2>Bannière principale</h2>
+    <%- include('partials/bi', { name: 'kicker', label: 'Surtitre', value: home.kicker }) %>
+    <%- include('partials/bi', { name: 'title', label: 'Titre', value: home.title, required: true }) %>
+    <%- include('partials/bi', { name: 'text', label: 'Texte de présentation', value: home.text, textarea: true, rows: 4 }) %>
+    <%- include('partials/bi', { name: 'ctaLabel', label: 'Texte du bouton principal', value: home.ctaLabel }) %>
+    <%- include('partials/image', { value: home.image, label: 'Visuel (logo ou photo)' }) %>
+  </section>
+  <p class="muted">Les bières mises « en avant », la brasserie, les engagements et les 3 dernières actualités s'affichent automatiquement sous la bannière.</p>
+  <div class="sticky-actions"><button type="submit" class="btn btn-primary">Enregistrer</button></div>
+</form>
+
+<%- include('partials/bottom') %>

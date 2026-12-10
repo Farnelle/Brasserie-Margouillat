@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <h1><%= __('nav_news') %></h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <% if (news.length) { %>
+      <div class="news-grid">
+        <% news.forEach((item) => { %><%- include('partials/news-card', { item }) %><% }) %>
+      </div>
+    <% } else { %>
+      <p class="center muted"><%= __('no_news') %></p>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

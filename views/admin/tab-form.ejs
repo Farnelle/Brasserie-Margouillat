@@ -1,0 +1,46 @@
+<%- include('partials/top', { title: isNew ? 'Nouvel onglet' : 'Modifier un onglet' }) %>
+
+<header class="page-head">
+  <h1><%= isNew ? 'Nouvel onglet' : 'Modifier un onglet' %></h1>
+</header>
+
+<form method="post" action="<%= adminBase %>/tabs/<%= isNew ? 'new' : tab.id %>" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+  <section class="card">
+    <h2>Dans le menu</h2>
+    <%- include('partials/bi', { name: 'title', label: 'Nom de l’onglet', value: tab.title, required: true, help: 'Court de préférence (2 ou 3 mots) : c’est aussi le titre de la page.' }) %>
+    <div class="field">
+      <label class="field-label">Emplacement</label>
+      <select name="menu">
+        <option value="main" <%= tab.menu !== 'about' ? 'selected' : '' %>>Menu principal</option>
+        <option value="about" <%= tab.menu === 'about' ? 'selected' : '' %>>Sous « Qui sommes-nous ? »</option>
+      </select>
+    </div>
+    <div class="field"><label class="field-label">Ordre d'affichage</label><input type="number" name="order" value="<%= tab.order || 0 %>"></div>
+    <label class="check"><input type="checkbox" name="visible" <%= tab.visible ? 'checked' : '' %>> Afficher cet onglet sur le site</label>
+  </section>
+
+  <section class="card">
+    <h2>Page de l’onglet</h2>
+    <div class="field">
+      <label class="field-label">Adresse de la page</label>
+      <input name="slug" value="<%= tab.slug || '' %>" placeholder="ex. : visites-groupes">
+      <small class="help">Laissez vide pour la créer à partir du nom. La page sera visible sur /<em>adresse</em>.</small>
+    </div>
+    <%- include('partials/bi', { name: 'subtitle', label: 'Sous-titre', value: tab.subtitle }) %>
+    <%- include('partials/bi', { name: 'body', label: 'Texte', value: tab.body, textarea: true, rows: 10, help: 'Laissez une ligne vide entre deux paragraphes.' }) %>
+    <%- include('partials/image', { value: tab.image, label: undefined }) %>
+    <div class="field">
+      <label class="field-label">Ou bien : lien vers une autre adresse (facultatif)</label>
+      <input name="link" value="<%= tab.link || '' %>" placeholder="https://… ou /…">
+      <small class="help">Si ce champ est rempli, l’onglet ouvre ce lien au lieu de la page ci-dessus (boutique en ligne, réseau social…).</small>
+    </div>
+  </section>
+
+  <div class="sticky-actions">
+    <a href="<%= adminBase %>/tabs" class="btn">Annuler</a>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+  </div>
+</form>
+
+<%- include('partials/bottom') %>

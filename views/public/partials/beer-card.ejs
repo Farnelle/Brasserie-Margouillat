@@ -1,0 +1,16 @@
+<a class="beer-card" href="/bieres/<%= beer.slug %>">
+  <div class="beer-card-img">
+    <% if (beer.image) { %><img src="<%= beer.image %>" alt="<%= beer.name %>" loading="lazy"><% } %>
+    <span class="status status-<%= beer.status %>"><%= __('status_' + beer.status) %></span>
+  </div>
+  <div class="beer-card-body">
+    <p class="beer-style"><%= t(beer.style) %></p>
+    <h3><%= beer.name %></h3>
+    <% if (t(beer.tagline)) { %><p class="beer-tagline"><%= t(beer.tagline) %></p><% } %>
+    <p class="beer-meta">
+      <% if (beer.abv) { %><span><%= beer.abv %> % vol.</span><% } %>
+      <% if (beer.volume) { %><span><%= beer.volume %></span><% } %>
+      <% if (beer.price) { %><span><%= beer.price %></span><% } %>
+    </p>
+  </div>
+</a>

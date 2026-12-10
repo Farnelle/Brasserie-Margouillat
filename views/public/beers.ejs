@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker"><%= __('since') %></p>
+    <h1><%= __('our_beers') %></h1>
+    <p class="lead"><%= __('our_beers_intro') %></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <% if (beers.length) { %>
+      <div class="beer-grid">
+        <% beers.forEach((beer) => { %><%- include('partials/beer-card', { beer }) %><% }) %>
+      </div>
+    <% } else { %>
+      <p class="center muted"><%= __('no_beers') %></p>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

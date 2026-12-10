@@ -1,0 +1,51 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <h1><%= __('contact_title') %></h1>
+    <p class="lead"><%= __('contact_intro') %></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <div>
+        <h2 class="h-small"><%= __('address') %></h2>
+        <p><%= site.name %><br><%= site.address %><br><%= site.city %></p>
+        <a href="https://www.google.com/maps/search/?api=1&query=<%= encodeURIComponent(site.address + ' ' + site.city) %>" target="_blank" rel="noopener" class="link-arrow"><%= __('itinerary') %> ↗</a>
+      </div>
+      <% if (site.phone) { %>
+        <div>
+          <h2 class="h-small"><%= __('phone') %></h2>
+          <p><a href="tel:<%= site.phone.replace(/\s/g, '') %>" class="big-link"><%= site.phone %></a></p>
+        </div>
+      <% } %>
+      <% if (site.email) { %>
+        <div>
+          <h2 class="h-small"><%= __('email') %></h2>
+          <p><a href="mailto:<%= site.email %>"><%= site.email %></a></p>
+        </div>
+      <% } %>
+      <% if (t(site.hours)) { %>
+        <div>
+          <h2 class="h-small"><%= __('hours') %></h2>
+          <p class="pre"><%= t(site.hours) %></p>
+        </div>
+      <% } %>
+    </div>
+
+    <form method="post" action="/contact" class="contact-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+      <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label><%= __('form_name') %> *<input name="name" required maxlength="120" value="<%= form.name || '' %>"></label>
+      <label><%= __('form_email') %> *<input type="email" name="email" required maxlength="160" value="<%= form.email || '' %>"></label>
+      <label><%= __('form_subject') %><input name="subject" maxlength="160" value="<%= form.subject || '' %>"></label>
+      <label><%= __('form_message') %> *<textarea name="message" rows="6" required maxlength="5000"><%= form.message || '' %></textarea></label>
+      <p class="form-privacy"><%= __('contact_privacy') %> <a href="/politique-de-confidentialite"><%= __('contact_privacy_link') %></a></p>
+      <button type="submit" class="btn btn-green"><%= __('form_send') %></button>
+    </form>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,58 @@
+<%
+  const links = [
+    ['/', 'Tableau de bord', '🏠'],
+    ['/home', "Page d'accueil", '✨'],
+    ['/beers', 'Bières', '🍺'],
+    ['/news', 'Actualités', '📰'],
+    ['/pages/brewery', 'La Brasserie', '🏭'],
+    ['/pages/director', 'Mot du directeur', '✒️'],
+    ['/pages/engagements', 'Engagements', '🌳'],
+    ['/tabs', 'Onglets du menu', '🗂️'],
+    ['/pages/legal', 'Mentions légales', '⚖️'],
+    ['/messages', 'Messages', '✉️'],
+    ['/settings', 'Réglages', '⚙️'],
+  ];
+  const isOn = (href) => href === '/' ? adminPath === '/' : adminPath.startsWith(href);
+%>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title><%= locals.title || 'Administration' %> · Margouillat</title>
+  <link rel="icon" href="/img/logo-bindelle.jpg">
+  <link rel="stylesheet" href="<%= asset('/css/admin.css') %>">
+</head>
+<body>
+<div class="admin">
+  <aside class="sidebar">
+    <a href="<%= adminBase %>" class="side-brand">
+      <img src="/img/logo-bindelle.jpg" alt="" width="40" height="40">
+      <span>Margouillat<small>Administration</small></span>
+    </a>
+    <nav>
+      <% links.forEach(([href, label, icon]) => { %>
+        <a href="<%= adminBase %><%= href === '/' ? '' : href %>" class="<%= isOn(href) ? 'on' : '' %>">
+          <span class="ico"><%= icon %></span><%= label %>
+          <% if (href === '/messages' && unread) { %><b class="badge"><%= unread %></b><% } %>
+        </a>
+      <% }) %>
+    </nav>
+    <div class="side-foot">
+      <a href="/" target="_blank" rel="noopener">↗ Voir le site</a>
+      <a href="<%= adminBase %>/password">🔑 Mot de passe</a>
+      <form method="post" action="<%= adminBase %>/logout">
+        <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+        <button type="submit">⏻ Déconnexion</button>
+      </form>
+    </div>
+  </aside>
+
+  <main class="content">
+    <% if (admin.mustChangePassword && adminPath !== '/password') { %>
+      <div class="alert alert-warn">⚠️ Vous utilisez le mot de passe par défaut. <a href="<%= adminBase %>/password">Changez-le maintenant</a>.</div>
+    <% } %>
+    <% if (locals.flash) { %>
+      <div class="alert alert-<%= flash.type %>"><%= flash.msg %></div>
+    <% } %>

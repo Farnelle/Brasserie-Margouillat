@@ -1,0 +1,90 @@
+<%- include('partials/header') %>
+<%
+  const lg = site.legal || {};
+  const en = lang === 'en';
+  const company = lg.company || site.name;
+  // Valeur saisie dans les Réglages, ou mention « à compléter » bien visible
+  const todo = en ? 'to be completed' : 'à compléter';
+  const row = (label, value, required) => ({ label, value, required });
+  const publisherRows = [
+    row(en ? 'Company name' : 'Raison sociale', company, true),
+    row(en ? 'Legal form' : 'Forme juridique', lg.legalForm, true),
+    row(en ? 'Share capital' : 'Capital social', lg.capital),
+    row(en ? 'Registered office' : 'Siège social', [site.address, site.city].filter(Boolean).join(', '), true),
+    row(en ? 'Phone' : 'Téléphone', site.phone, true),
+    row('E-mail', site.email, true),
+    row('SIRET', lg.siret, true),
+    row(en ? 'Registration' : 'Immatriculation', lg.rcs),
+    row(en ? 'EU VAT number' : 'N° de TVA intracommunautaire', lg.vat),
+    row(en ? 'Licence' : 'Licence', lg.licence),
+  ];
+  const hostRows = [
+    row(en ? 'Host' : 'Hébergeur', lg.hostName, true),
+    row(en ? 'Address' : 'Adresse', lg.hostAddress, true),
+    row(en ? 'Phone' : 'Téléphone', lg.hostPhone, true),
+  ];
+  const contact = site.email || todo;
+%>
+
+<section class="page-hero">
+  <div class="container">
+    <h1><%= t(page.title) %></h1>
+    <p class="lead"><%= en ? 'In accordance with French law no. 2004-575 of 21 June 2004 (LCEN) and the General Data Protection Regulation (GDPR).' : 'Conformément à la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique (LCEN) et au Règlement général sur la protection des données (RGPD).' %></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow prose legal">
+
+    <h2><%= en ? '1. Website publisher' : '1. Éditeur du site' %></h2>
+    <dl class="legal-list">
+      <% publisherRows.forEach((r) => { if (!r.value && !r.required) return; %>
+        <div><dt><%= r.label %></dt><dd><% if (r.value) { %><%= r.value %><% } else { %><span class="todo"><%= todo %></span><% } %></dd></div>
+      <% }) %>
+    </dl>
+
+    <h2><%= en ? '2. Publication director' : '2. Directeur de la publication' %></h2>
+    <p><% if (lg.publisher) { %><%= lg.publisher %><% } else { %><span class="todo"><%= todo %></span><% } %></p>
+
+    <h2><%= en ? '3. Hosting' : '3. Hébergement' %></h2>
+    <dl class="legal-list">
+      <% hostRows.forEach((r) => { %>
+        <div><dt><%= r.label %></dt><dd><% if (r.value) { %><%= r.value %><% } else { %><span class="todo"><%= todo %></span><% } %></dd></div>
+      <% }) %>
+    </dl>
+
+    <h2><%= en ? '4. Intellectual property' : '4. Propriété intellectuelle' %></h2>
+    <% if (en) { %>
+      <p>All content on this website (texts, logos, labels, illustrations, photographs, layout) is the exclusive property of <%= company %> or is used with permission. Any reproduction, representation or adaptation, in whole or in part, without prior written consent is prohibited and constitutes an infringement (articles L.335-2 et seq. of the French Intellectual Property Code).</p>
+    <% } else { %>
+      <p>L’ensemble des contenus de ce site (textes, logos, étiquettes, illustrations, photographies, mise en page) est la propriété exclusive de <%= company %> ou est utilisé avec autorisation. Toute reproduction, représentation ou adaptation, totale ou partielle, sans autorisation écrite préalable est interdite et constitue une contrefaçon (articles L.335-2 et suivants du Code de la propriété intellectuelle).</p>
+    <% } %>
+
+    <h2><%= en ? '5. Personal data' : '5. Données personnelles' %></h2>
+    <% if (en) { %>
+      <p>We collect only the data needed to answer your messages; the date of birth entered at the entrance is neither stored nor transmitted. No data is sold or passed on to third parties for commercial purposes. You have the right to access, rectify, erase, restrict and object to the processing of your data, and to data portability: write to <%= contact %>. You may also lodge a complaint with the CNIL (www.cnil.fr).</p>
+    <% } else { %>
+      <p>Nous ne collectons que les données nécessaires pour répondre à vos messages ; la date de naissance saisie à l’entrée du site n’est ni enregistrée ni transmise. Aucune donnée n’est vendue ni cédée à des tiers à des fins commerciales. Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité : écrivez à <%= contact %>. Vous pouvez également adresser une réclamation à la CNIL (www.cnil.fr).</p>
+    <% } %>
+    <p><a href="/politique-de-confidentialite"><%= en ? 'Read our full privacy policy →' : 'Lire notre politique de confidentialité complète →' %></a></p>
+
+    <h2><%= en ? '6. Cookies' : '6. Cookies' %></h2>
+    <p><%= en ? 'This website only uses cookies that are strictly necessary for it to work (age verification, language, form security), which are exempt from consent. No advertising or audience-measurement cookie is used.' : 'Ce site utilise uniquement des cookies strictement nécessaires à son fonctionnement (vérification de l’âge, langue, sécurité des formulaires), exemptés de consentement. Aucun cookie publicitaire ni de mesure d’audience n’est déposé.' %>
+      <a href="/politique-de-confidentialite#cookies"><%= en ? 'Details of the cookies used →' : 'Détail des cookies utilisés →' %></a></p>
+
+    <h2><%= en ? '7. Responsible drinking' : '7. Consommation responsable' %></h2>
+    <% if (en) { %>
+      <p>In accordance with French public health law (Évin law), this website is intended for persons of legal drinking age. The sale of alcohol to minors under 18 is prohibited (article L.3342-1 of the French Public Health Code). <%= __('health_warning') %> <%= __('pregnancy') %></p>
+    <% } else { %>
+      <p>Conformément au Code de la santé publique (loi Évin), ce site est destiné aux personnes ayant l’âge légal pour consommer de l’alcool. La vente d’alcool aux mineurs de moins de 18 ans est interdite (article L.3342-1 du Code de la santé publique). <%= __('health_warning') %> <%= __('pregnancy') %></p>
+    <% } %>
+
+    <% const extra = paragraphs(t(page.body)); %>
+    <% if (extra.length) { %>
+      <h2><%= en ? '8. Additional information' : '8. Informations complémentaires' %></h2>
+      <% extra.forEach((p) => { %><p class="pre"><%= p %></p><% }) %>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
