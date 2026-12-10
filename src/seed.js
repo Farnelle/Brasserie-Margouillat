@@ -25,8 +25,8 @@ module.exports = function seed() {
       announcement: {
         enabled: true,
         text: {
-          fr: 'Bientôt disponible : la Bindelle, notre bière blonde 5,1 % !',
-          en: 'Coming soon: Bindelle, our 5.1% blonde beer!',
+          fr: 'Disponible dès maintenant : la Bindelle, notre bière blonde 5,1 % !',
+          en: 'Available now: Bindelle, our 5.1% blonde beer!',
         },
         link: '/bieres/bindelle',
       },
@@ -133,7 +133,7 @@ module.exports = function seed() {
         ingredients: { fr: "Eau, malts d'orge, houblons, levure.", en: 'Water, barley malts, hops, yeast.' },
         allergens: { fr: 'Contient du gluten.', en: 'Contains gluten.' },
         price: '',
-        status: 'soon',
+        status: 'available',
         image: '/img/etiquette-bindelle.jpg',
         visible: true,
         featured: true,
@@ -144,14 +144,14 @@ module.exports = function seed() {
     news: [
       {
         id: id(),
-        title: { fr: 'La Bindelle arrive bientôt !', en: 'Bindelle is coming soon!' },
+        title: { fr: 'La Bindelle est arrivée !', en: 'Bindelle is here!' },
         excerpt: {
-          fr: 'Notre bière blonde 5,1 % sera très prochainement disponible.',
-          en: 'Our 5.1% blonde beer will be available very soon.',
+          fr: 'Notre bière blonde 5,1 % est désormais disponible.',
+          en: 'Our 5.1% blonde beer is now available.',
         },
         body: {
-          fr: "Après de longs mois de mise au point, la Bindelle, notre bière blonde légère et fraîche, sera bientôt disponible.\n\nSuivez nos actualités pour connaître la date de lancement et les points de vente.",
-          en: 'After months of fine-tuning, Bindelle, our light and fresh blonde beer, will soon be available.\n\nFollow our news to find out the launch date and where to buy it.',
+          fr: "Après de longs mois de mise au point, la Bindelle, notre bière blonde légère et fraîche, est enfin disponible.\n\nContactez-nous pour connaître les points de vente ou passer commande.",
+          en: 'After months of fine-tuning, Bindelle, our light and fresh blonde beer, is finally available.\n\nContact us to find out where to buy it or to place an order.',
         },
         image: '',
         date: today(),
